@@ -1,4 +1,8 @@
-/* Finetunio website — page behavior: mobile nav, scroll reveal. */
+/* Finetunio website — page behavior: mobile nav, scroll reveal, waitlist modal. */
+
+import { initForms } from './forms.js';
+
+initForms();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

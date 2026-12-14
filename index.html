@@ -409,10 +409,10 @@
           and no outside users yet. If you own an AI feature and are tired of guessing, follow along.
         </p>
         <div class="cta__actions">
-          <a class="button button--primary" href="#demo">Try the decision demo</a>
-          <a class="button button--ghost" href="#category">Read the thesis</a>
+          <button class="button button--primary" type="button" data-modal="modal-waitlist">Join the waitlist</button>
+          <a class="button button--ghost" href="#demo">Try the decision demo</a>
         </div>
-        <p class="cta__note">Not yet open to outside users.</p>
+        <p class="cta__note">Not yet open to outside users. Join the waitlist to hear when it opens.</p>
       </div>
     </section>
   </main>
@@ -424,6 +424,49 @@
       <p class="site-footer__legal">© 2026 Finetunio. Product status labels on this page reflect the current local version: built, local only, or planned.</p>
     </div>
   </footer>
+
+  <dialog class="modal" id="modal-waitlist" aria-labelledby="modal-waitlist-title" aria-describedby="modal-waitlist-desc">
+    <button class="modal__close" type="button" data-modal-close aria-label="Close">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal__body" data-modal-body>
+      <p class="section__kicker">Waitlist</p>
+      <h2 class="modal__title" id="modal-waitlist-title">Join the waitlist</h2>
+      <p class="modal__desc" id="modal-waitlist-desc">Be among the first to hear when Finetunio opens to more people. We only email you about Finetunio.</p>
+      <form class="modal__form" action="https://formspree.io/f/xzeggrlw" method="POST" novalidate>
+        <div class="field">
+          <label class="field__label" for="w-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="field__input" id="w-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error" id="w-email-error" hidden></p>
+        </div>
+        <div class="modal__row">
+          <div class="field">
+            <label class="field__label" for="w-name">Name <span class="field__opt">(optional)</span></label>
+            <input class="field__input" id="w-name" name="name" type="text" autocomplete="name">
+            <p class="field__error" id="w-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="w-company">Company <span class="field__opt">(optional)</span></label>
+            <input class="field__input" id="w-company" name="company" type="text" autocomplete="organization">
+            <p class="field__error" id="w-company-error" hidden></p>
+          </div>
+        </div>
+        <div class="field field--trap" aria-hidden="true">
+          <label for="w-gotcha">Leave this empty</label>
+          <input id="w-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="modal__error" role="alert" hidden></p>
+        <div class="modal__actions">
+          <button class="button button--primary" type="submit">Join the waitlist</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal__done" data-modal-done role="status" hidden>
+      <h2 class="modal__title">You're on the list</h2>
+      <p class="modal__desc" data-done-text></p>
+      <div class="modal__actions"><button class="button button--ghost" type="button" data-modal-close>Close</button></div>
+    </div>
+  </dialog>
 
   <script type="module" src="js/demo.js"></script>
   <script type="module" src="js/main.js"></script>
