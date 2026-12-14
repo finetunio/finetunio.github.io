@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finetunio — Stop guessing how to improve your model</title>
+  <meta name="description" content="Finetunio is AI Optimization Intelligence: the decision layer that turns intent into a ranked optimization plan across prompts, RAG, fine-tuning, tools, and guardrails — and tells you when NOT to fine-tune." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://finetunio.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://finetunio.com/" />
+  <meta property="og:title" content="Finetunio — the decision layer for model behavior change" />
+  <meta property="og:description" content="Turn intent into a ranked optimization plan across prompts, RAG, fine-tuning, tools, and guardrails. Deterministic, inspectable, and honest about when not to fine-tune." />
+  <meta property="og:image" content="https://finetunio.com/assets/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Finetunio — AI Optimization Intelligence" />
+  <meta name="twitter:description" content="Stop guessing how to improve your model. Finetunio ranks the five interventions that change model behavior — and tells you when not to fine-tune." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="page">
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="#top">
+        <span class="site-header__mark" aria-hidden="true"></span>
+        <span class="site-header__name">Finetunio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav-list">
+          <span class="site-nav__toggle-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="site-nav__list" id="site-nav-list">
+          <li class="site-nav__item"><a class="site-nav__link" href="#product">Product</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#decision">Decision Engine</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#loop">Evaluation Loop</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#architecture">Architecture</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#roadmap">Roadmap</a></li>
+          <li class="site-nav__item site-nav__item--cta">
+            <a class="button button--primary button--small" href="#demo">Try the decision demo</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1 · HERO -->
+    <section class="hero" id="demo">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__kicker"><span class="hero__kicker-dot" aria-hidden="true"></span>AI Optimization Intelligence</p>
+          <h1 class="hero__title">Stop guessing how to improve&nbsp;your&nbsp;model.</h1>
+          <p class="hero__lede">
+            Finetunio turns intent into a ranked optimization plan across prompts, RAG,
+            fine&#8209;tuning, tools, and guardrails — with clear reasoning for what to try
+            first, and when <em>not</em> to fine-tune.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#workbench">Try the decision demo</a>
+            <a class="button button--ghost" href="#category">Read the product thesis</a>
+          </div>
+          <p class="hero__footnote">Local-first · deterministic decision engine · files as source of truth</p>
+        </div>
+
+        <div class="workbench" id="workbench" aria-label="Interactive decision demo">
+          <div class="workbench__chrome">
+            <span class="workbench__dot" aria-hidden="true"></span>
+            <span class="workbench__dot" aria-hidden="true"></span>
+            <span class="workbench__dot" aria-hidden="true"></span>
+            <span class="workbench__chrome-title">finetunio · strategy</span>
+            <span class="workbench__badge">example outcomes, not the live app</span>
+          </div>
+          <div class="workbench__body">
+            <form class="workbench__form" id="hero-form">
+              <div class="workbench__field workbench__field--wide">
+                <label class="workbench__label" for="hero-goal">Goal</label>
+                <select class="workbench__select" id="hero-goal" name="goal">
+                  <option value="hallucinations" selected>Reduce hallucinations</option>
+                  <option value="tone">Adopt a consistent voice &amp; style</option>
+                  <option value="domain">Answer from private domain knowledge</option>
+                  <option value="format">Enforce strict output format</option>
+                  <option value="instructions">Follow multi-step instructions</option>
+                  <option value="safety">Stay inside policy boundaries</option>
+                </select>
+              </div>
+              <fieldset class="workbench__field workbench__field--wide workbench__risk">
+                <legend class="workbench__label">Examples you have</legend>
+                <div class="workbench__segments" role="radiogroup" aria-label="Examples you have">
+                  <label class="workbench__segment"><input type="radio" name="examples" value="few" /><span>A few dozen</span></label>
+                  <label class="workbench__segment"><input type="radio" name="examples" value="some" checked /><span>A few thousand</span></label>
+                  <label class="workbench__segment"><input type="radio" name="examples" value="many" /><span>Many thousands</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="workbench__field workbench__field--wide workbench__risk">
+                <legend class="workbench__label">Budget</legend>
+                <div class="workbench__segments" role="radiogroup" aria-label="Budget">
+                  <label class="workbench__segment"><input type="radio" name="budget" value="tight" /><span>A few dollars</span></label>
+                  <label class="workbench__segment"><input type="radio" name="budget" value="moderate" checked /><span>Tens of dollars</span></label>
+                  <label class="workbench__segment"><input type="radio" name="budget" value="generous" /><span>Generous</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="workbench__field workbench__field--wide workbench__risk">
+                <legend class="workbench__label">Risk tolerance</legend>
+                <div class="workbench__segments" role="radiogroup" aria-label="Risk tolerance">
+                  <label class="workbench__segment"><input type="radio" name="risk" value="low" /><span>Low</span></label>
+                  <label class="workbench__segment"><input type="radio" name="risk" value="medium" checked /><span>Medium</span></label>
+                  <label class="workbench__segment"><input type="radio" name="risk" value="high" /><span>High</span></label>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="workbench__output" aria-live="polite">
+              <div class="workbench__diagnosis" id="hero-diagnosis">
+                <span class="workbench__diagnosis-label">Diagnosis</span>
+                <span class="workbench__diagnosis-class" id="hero-class"></span>
+              </div>
+              <ol class="ranking" id="hero-ranking"></ol>
+              <aside class="whynot" id="hero-whynot">
+                <h3 class="whynot__title" id="hero-whynot-title"></h3>
+                <p class="whynot__body" id="hero-whynot-body"></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · PROBLEM -->
+    <section class="problem section" id="product">
+      <div class="section__inner">
+        <p class="section__kicker">The problem</p>
+        <h2 class="section__title">Fine-tuning is usually the wrong first question.</h2>
+        <p class="section__lede">
+          Model behavior has five levers, but most tooling only sells one. So teams jump to
+          training jobs, guess hyperparameters, spend compute — and get unclear gains.
+        </p>
+        <div class="problem__compare">
+          <div class="problem__col problem__col--before">
+            <h3 class="problem__col-title">Without a decision layer</h3>
+            <ul class="problem__list">
+              <li class="problem__item problem__item--noise">Pick a base model on vibes</li>
+              <li class="problem__item problem__item--noise">learning_rate = 2e-4 <span class="problem__mutter">…probably?</span></li>
+              <li class="problem__item problem__item--noise">lora_rank = 16 <span class="problem__mutter">…someone said 16</span></li>
+              <li class="problem__item problem__item--noise">Burn a GPU budget on a run</li>
+              <li class="problem__item problem__item--noise">Eyeball outputs, shrug, retrain</li>
+            </ul>
+            <p class="problem__verdict problem__verdict--bad">Expensive guesswork, unclear gains</p>
+          </div>
+          <div class="problem__arrow" aria-hidden="true">→</div>
+          <div class="problem__col problem__col--after">
+            <h3 class="problem__col-title">With Finetunio</h3>
+            <ul class="problem__list">
+              <li class="problem__item problem__item--signal">State the behavior you want changed</li>
+              <li class="problem__item problem__item--signal">Engine diagnoses the problem class</li>
+              <li class="problem__item problem__item--signal">Five interventions weighed &amp; ranked</li>
+              <li class="problem__item problem__item--signal">Composed plan, with tradeoffs on paper</li>
+              <li class="problem__item problem__item--signal">Fine-tune only when evidence says so</li>
+            </ul>
+            <p class="problem__verdict problem__verdict--good">Cheapest reliable path to behavior change</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · CATEGORY -->
+    <section class="category section section--tinted" id="category">
+      <div class="section__inner">
+        <p class="section__kicker">The category</p>
+        <h2 class="section__title">Training tools execute. Finetunio decides.</h2>
+        <p class="section__lede">
+          Between your business outcome and the execution layer sits a decision nobody's tooling
+          owns: <strong>which combination of interventions will actually change model behavior?</strong>
+          That layer is AI Optimization Intelligence.
+        </p>
+        <div class="stack" role="img" aria-label="Stack diagram: business outcome on top, then AI Optimization Intelligence (Finetunio), then execution and workflow tools, then training and inference infrastructure, then foundation models.">
+          <div class="stack__layer">Business outcome</div>
+          <div class="stack__layer stack__layer--finetunio">
+            <span>AI Optimization Intelligence</span>
+            <span class="stack__tag">Finetunio</span>
+          </div>
+          <div class="stack__layer stack__layer--dim">Execution &amp; workflow tools</div>
+          <div class="stack__layer stack__layer--dim">Training &amp; inference infrastructure</div>
+          <div class="stack__layer stack__layer--dim">Foundation models</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · OPTIMIZATION PLAN -->
+    <section class="plan section" id="decision">
+      <div class="section__inner">
+        <p class="section__kicker">The Optimization Plan</p>
+        <h2 class="section__title">One artifact that justifies itself.</h2>
+        <p class="section__lede">
+          The Decision Engine's output isn't a config file — it's a ranked, composed, justified
+          plan. Swap the goal and watch the reasoning change.
+        </p>
+
+        <div class="plan__switcher" role="tablist" aria-label="Choose a goal" id="plan-goals"></div>
+
+        <div class="plan__object" aria-live="polite">
+          <header class="plan__header">
+            <div class="plan__diagnosis">
+              <span class="plan__field-label">Diagnosis</span>
+              <strong class="plan__class" id="plan-class"></strong>
+              <p class="plan__reasoning" id="plan-reasoning"></p>
+            </div>
+            <dl class="plan__meta">
+              <div class="plan__meta-item"><dt>Examples</dt><dd id="plan-examples"></dd></div>
+              <div class="plan__meta-item"><dt>Budget</dt><dd id="plan-budget"></dd></div>
+              <div class="plan__meta-item"><dt>Risk</dt><dd id="plan-risk"></dd></div>
+            </dl>
+          </header>
+          <ol class="plan__steps" id="plan-steps"></ol>
+          <aside class="whynot whynot--plan">
+            <h3 class="whynot__title" id="plan-whynot-title"></h3>
+            <p class="whynot__body" id="plan-whynot-body"></p>
+          </aside>
+        </div>
+        <p class="plan__disclaimer">
+          These are example outcomes recorded for this page, not the live app. In Finetunio the
+          same situation always gets the same plan, with its reasons, and nothing runs until you
+          approve it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5 · FIVE INTERVENTIONS -->
+    <section class="interventions section section--tinted" id="interventions">
+      <div class="section__inner">
+        <p class="section__kicker">The five interventions</p>
+        <h2 class="section__title">Fine-tuning is one lever. Finetunio reasons across all five.</h2>
+        <div class="interventions__grid">
+          <article class="strategy-card strategy-card--prompt">
+            <h3 class="strategy-card__title">Prompt optimization</h3>
+            <p class="strategy-card__row"><span class="strategy-card__when">Works when</span> behavior is close and needs steering — tone, structure, emphasis.</p>
+            <p class="strategy-card__row"><span class="strategy-card__fails">Fails when</span> the model lacks knowledge or the change must survive adversarial input.</p>
+            <p class="strategy-card__row"><span class="strategy-card__evidence">Engine looks for</span> failure patterns that vary with instruction wording.</p>
+          </article>
+          <article class="strategy-card strategy-card--rag">
+            <h3 class="strategy-card__title">Retrieval / RAG</h3>
+            <p class="strategy-card__row"><span class="strategy-card__when">Works when</span> the model is missing facts it could quote from your corpus.</p>
+            <p class="strategy-card__row"><span class="strategy-card__fails">Fails when</span> the problem is style or procedure, not knowledge.</p>
+            <p class="strategy-card__row"><span class="strategy-card__evidence">Engine looks for</span> unsupported claims and answers that go stale with your data.</p>
+          </article>
+          <article class="strategy-card strategy-card--finetune">
+            <h3 class="strategy-card__title">Fine-tuning</h3>
+            <p class="strategy-card__row"><span class="strategy-card__when">Works when</span> a consistent behavioral change has enough clean examples behind it.</p>
+            <p class="strategy-card__row"><span class="strategy-card__fails">Fails when</span> data is thin, budget is tight, or the change is really missing context.</p>
+            <p class="strategy-card__row"><span class="strategy-card__evidence">Engine looks for</span> enough examples, enough budget and room for risk before it ranks this high.</p>
+          </article>
+          <article class="strategy-card strategy-card--tools">
+            <h3 class="strategy-card__title">Tool use / MCP skills</h3>
+            <p class="strategy-card__row"><span class="strategy-card__when">Works when</span> the task decomposes into checkable steps or external actions.</p>
+            <p class="strategy-card__row"><span class="strategy-card__fails">Fails when</span> the behavior is judgment inside a single response.</p>
+            <p class="strategy-card__row"><span class="strategy-card__evidence">Engine looks for</span> multi-step failures where intermediate state gets lost.</p>
+          </article>
+          <article class="strategy-card strategy-card--guardrails">
+            <h3 class="strategy-card__title">Guardrails / post-processing</h3>
+            <p class="strategy-card__row"><span class="strategy-card__when">Works when</span> violations are detectable — schemas, policies, formats.</p>
+            <p class="strategy-card__row"><span class="strategy-card__fails">Fails when</span> "wrong" can't be checked deterministically.</p>
+            <p class="strategy-card__row"><span class="strategy-card__evidence">Engine looks for</span> output-contract failures where validation beats probability.</p>
+          </article>
+          <article class="strategy-card strategy-card--compose">
+            <h3 class="strategy-card__title">…and it composes them</h3>
+            <p class="strategy-card__body">Real plans are rarely one lever. The engine returns up to four steps, in order: often retrieval first, prompt second, fine-tuning as a justified escalation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · INTENT-FIRST UX -->
+    <section class="intent section" id="intent">
+      <div class="section__inner section__inner--narrow">
+        <p class="section__kicker">Intent-first</p>
+        <h2 class="section__title">You describe behavior. The engine handles the rest.</h2>
+        <p class="section__lede">
+          Hyperparameters are an implementation detail of one intervention. Finetunio asks the
+          questions the person who owns the outcome can actually answer.
+        </p>
+        <dl class="translation">
+          <div class="translation__pair">
+            <dt class="translation__tech">learning_rate</dt>
+            <dd class="translation__human">How strongly should the model adapt?</dd>
+          </div>
+          <div class="translation__pair">
+            <dt class="translation__tech">lora_rank</dt>
+            <dd class="translation__human">How much consistency vs. flexibility do you need?</dd>
+          </div>
+          <div class="translation__pair">
+            <dt class="translation__tech">epochs</dt>
+            <dd class="translation__human">How much risk is acceptable?</dd>
+          </div>
+          <div class="translation__pair">
+            <dt class="translation__tech">eval_metric</dt>
+            <dd class="translation__human">What behavior should improve?</dd>
+          </div>
+        </dl>
+        <p class="intent__note">ML-engineer optional, not ML-engineer hostile: every simple answer expands into the full technical detail one layer down.</p>
+      </div>
+    </section>
+
+    <!-- 7 · LIFECYCLE -->
+    <section class="lifecycle section section--tinted" id="roadmap">
+      <div class="section__inner">
+        <p class="section__kicker">The product</p>
+        <h2 class="section__title">Seven stages, one spine, and an honest status for each.</h2>
+        <p class="section__lede">
+          Finetunio's first version is a working local application, signed off by its founder in
+          August 2026 for his own use. It builds and tests on your computer and exports; it never
+          deploys, and no live AI provider has been called yet.
+        </p>
+        <ol class="rail">
+          <li class="rail__stage rail__stage--built">
+            <span class="rail__status">Built</span>
+            <h3 class="rail__name">Intent</h3>
+            <p class="rail__desc">Your goal, examples, budget, timing, risk, and whether every answer must be enforced.</p>
+          </li>
+          <li class="rail__stage rail__stage--built">
+            <span class="rail__status">Built</span>
+            <h3 class="rail__name">Strategy</h3>
+            <p class="rail__desc">A diagnosis and a short ranked plan with its reasons, including why not to fine-tune.</p>
+          </li>
+          <li class="rail__stage rail__stage--built">
+            <span class="rail__status">Built</span>
+            <h3 class="rail__name">Examples</h3>
+            <p class="rail__desc">Each example records where it came from, what it may be used for, and how privacy was handled.</p>
+          </li>
+          <li class="rail__stage rail__stage--built">
+            <span class="rail__status">Built</span>
+            <h3 class="rail__name">Workflow</h3>
+            <p class="rail__desc">An editable local plan of the steps. It describes the work; it never runs anything.</p>
+          </li>
+          <li class="rail__stage rail__stage--partial">
+            <span class="rail__status">Built · local</span>
+            <h3 class="rail__name">Build &amp; test</h3>
+            <p class="rail__desc">After your approval: a response check, a document search or a calculator. Training stops at a hand-off.</p>
+          </li>
+          <li class="rail__stage rail__stage--built">
+            <span class="rail__status">Built</span>
+            <h3 class="rail__name">Evaluation</h3>
+            <p class="rail__desc">Evidence labelled by strength, unfair comparisons refused, and the next step updated.</p>
+          </li>
+          <li class="rail__stage rail__stage--partial">
+            <span class="rail__status">Export only</span>
+            <h3 class="rail__name">Export</h3>
+            <p class="rail__desc">Export and restore your work. Nothing is deployed; live providers come next, one approved pilot at a time.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8 · TRUST / ARCHITECTURE -->
+    <section class="trust section section--light" id="architecture">
+      <div class="section__inner">
+        <p class="section__kicker">Architecture</p>
+        <h2 class="section__title">Inspectable. Local-first. Built for trust.</h2>
+        <p class="section__lede">
+          Advice you can't audit is marketing. The decision layer follows explicit rules, and the whole
+          system is built so you can check its work.
+        </p>
+        <div class="trust__grid">
+          <div class="trust-fact"><strong class="trust-fact__head">Rules-based engine</strong><p>Explicit rules, no language model in the decision path: the same situation gets the same plan, and every recommendation can be explained.</p></div>
+          <div class="trust-fact"><strong class="trust-fact__head">Approval before change</strong><p>Nothing that saves work or could spend money runs until you approve it, and each approval covers one action.</p></div>
+          <div class="trust-fact"><strong class="trust-fact__head">Files as source of truth</strong><p>Every entity is Markdown + YAML on your disk. Readable, diffable, yours.</p></div>
+          <div class="trust-fact"><strong class="trust-fact__head">SQLite as rebuildable index</strong><p>Delete the database, restart, get identical state. The index is derived, never authoritative.</p></div>
+          <div class="trust-fact"><strong class="trust-fact__head">Archive, never delete</strong><p>Atomic temp-then-rename writes; nothing is destroyed, everything has history.</p></div>
+          <div class="trust-fact"><strong class="trust-fact__head">Headless core</strong><p>Fastify 5 API with a Vue 3 client as one consumer — the core is client-agnostic.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · FEEDBACK LOOP -->
+    <section class="loop section" id="loop">
+      <div class="section__inner section__inner--narrow">
+        <p class="section__kicker">Where this goes · roadmap</p>
+        <h2 class="section__title">The goal isn't one good training run. It's a system that learns.</h2>
+        <p class="section__lede">
+          The next phase closes the loop: evaluation results feed back into diagnosis, the plan
+          revises itself, and every project builds optimization memory.
+        </p>
+        <div class="loop__diagram" role="img" aria-label="Cycle diagram: Plan, then Execute, then Evaluate, then Diagnose, then Revise Plan, returning to Plan.">
+          <span class="loop__node">Plan</span>
+          <span class="loop__arrow" aria-hidden="true">→</span>
+          <span class="loop__node">Execute</span>
+          <span class="loop__arrow" aria-hidden="true">→</span>
+          <span class="loop__node">Evaluate</span>
+          <span class="loop__arrow" aria-hidden="true">→</span>
+          <span class="loop__node">Diagnose</span>
+          <span class="loop__arrow" aria-hidden="true">→</span>
+          <span class="loop__node loop__node--accent">Revise plan</span>
+          <span class="loop__arrow loop__arrow--return" aria-hidden="true">⟲</span>
+        </div>
+        <p class="loop__status">Status: built locally, a saved evaluation changes the next recommended step; learning across projects is planned.</p>
+      </div>
+    </section>
+
+    <!-- 10 · FINAL CTA -->
+    <section class="cta section">
+      <div class="cta__inner">
+        <h2 class="cta__title">The thesis is simple: decide first, then spend compute.</h2>
+        <p class="cta__lede">
+          Finetunio is early: a working local application with a real decision engine at its core,
+          and no outside users yet. If you own an AI feature and are tired of guessing, follow along.
+        </p>
+        <div class="cta__actions">
+          <a class="button button--primary" href="#demo">Try the decision demo</a>
+          <a class="button button--ghost" href="#category">Read the thesis</a>
+        </div>
+        <p class="cta__note">Not yet open to outside users.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__brand">Finetunio · AI Optimization Intelligence</p>
+      <p class="site-footer__line">Deterministic decisions. Honest status. Files you own.</p>
+      <p class="site-footer__legal">© 2026 Finetunio. Product status labels on this page reflect the current local version: built, local only, or planned.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/demo.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
